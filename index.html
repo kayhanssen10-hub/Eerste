@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Misgegaan Melder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Misgegaan Melder</h1>
+        <p>Meld snel wat er mis is gegaan zodat het team actie kan ondernemen.</p>
+      </header>
+
+      <section class="card">
+        <h2>Nieuwe melding</h2>
+        <form id="issue-form">
+          <label>
+            Titel
+            <input type="text" id="title" name="title" required maxlength="80" placeholder="Bijv. Inloggen werkt niet" />
+          </label>
+
+          <label>
+            Categorie
+            <select id="category" name="category" required>
+              <option value="">Kies een categorie</option>
+              <option>Bug</option>
+              <option>Proces</option>
+              <option>Communicatie</option>
+              <option>Overig</option>
+            </select>
+          </label>
+
+          <label>
+            Prioriteit
+            <select id="priority" name="priority" required>
+              <option>Laag</option>
+              <option>Midden</option>
+              <option>Hoog</option>
+            </select>
+          </label>
+
+          <label>
+            Beschrijving
+            <textarea id="description" name="description" rows="4" required maxlength="400" placeholder="Wat ging er precies mis?"></textarea>
+          </label>
+
+          <button type="submit">Melding opslaan</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h2>Open meldingen</h2>
+          <button id="clear-all" class="ghost">Alles verwijderen</button>
+        </div>
+        <ul id="issue-list" class="issues"></ul>
+        <p id="empty-state">Nog geen meldingen.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
